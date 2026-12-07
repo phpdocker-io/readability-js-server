@@ -18,7 +18,6 @@ lint-fix:
 	npm run lint:fix
 
 HELM_CHART ?= charts/readability-js-server
-CHART_FILE ?= $(HELM_CHART)/Chart.yaml
 HELM_RELEASE_NAME ?= readability-js-server
 
 helm-lint:
@@ -51,16 +50,6 @@ release-tag:
 	@git fetch origin main
 	@if [ "$$(git rev-parse HEAD)" != "$$(git rev-parse origin/main)" ]; then \
 		echo "HEAD does not match origin/main; check out main and pull before tagging"; \
-		exit 1; \
-	fi
-	@chart_version="$$(awk '$$1 == "version:" { print $$2; exit }' $(CHART_FILE))"; \
-	chart_app_version="$$(awk '$$1 == "appVersion:" { print $$2; exit }' $(CHART_FILE) | tr -d '"')"; \
-	if [ "$$chart_version" != "$(VERSION)" ]; then \
-		echo "$(CHART_FILE) version '$$chart_version' does not match VERSION $(VERSION)"; \
-		exit 1; \
-	fi; \
-	if [ "$$chart_app_version" != "$(VERSION)" ]; then \
-		echo "$(CHART_FILE) appVersion '$$chart_app_version' does not match VERSION $(VERSION)"; \
 		exit 1; \
 	fi
 	git tag v$(VERSION)

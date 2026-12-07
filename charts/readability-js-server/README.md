@@ -38,10 +38,9 @@ helm upgrade --install readability-js-server ./charts/readability-js-server \
 
 ## Defaults
 
-- Chart version: `2.0.4`
-- App version: `2.0.4`
+- Chart version and app version: the release tag, applied when the chart is packaged (the checkout holds a `0.0.0-dev` baseline)
 - Image repository: `phpdockerio/readability-js-server`
-- Image tag: chart `appVersion` (override with `image.tag`)
+- Image tag: chart `appVersion`, which is the release version in published packages (override with `image.tag`, required when installing from a checkout)
 - Container listen port: `3000`
 - Service type: `ClusterIP`
 - Replica count: `1`
@@ -75,8 +74,9 @@ The chart exposes the settings most clusters need without requiring a fork:
 
 Chart and application versions are published together from the same release tag:
 
-- `version` and `appVersion` must both equal the release tag without the `v` prefix.
-- A chart-only change still needs a new patch release, with both fields bumped together.
+- The release workflow sets `version` and `appVersion` from the tag when it packages the chart.
+- The checked-in `Chart.yaml` carries a `0.0.0-dev` baseline and is not bumped per release; install from a checkout with `--set image.tag=X.Y.Z` to run a published image.
+- A chart-only change still needs a new patch release.
 
 One `vX.Y.Z` tag publishes the Docker image, the chart package and `index.yaml` on `gh-pages`, the Artifact Hub metadata, and the GitHub Release. Merging to `main` publishes nothing. A manual workflow dispatch republishes only the Artifact Hub metadata to `gh-pages`; it never builds an image or a chart package.
 
