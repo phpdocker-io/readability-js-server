@@ -158,7 +158,7 @@ Artifact Hub should reference the external Helm repository URL `https://phpdocke
 
 ## Release and versioning
 
-Publishing runs from a single workflow triggered by one strict `vX.Y.Z` tag (`^v[0-9]+\.[0-9]+\.[0-9]+$`, no pre-release suffixes). The tag commit must be on `main`, and `charts/readability-js-server/Chart.yaml` `version` and `appVersion` must both equal the tag without the `v` prefix.
+Publishing runs from a single workflow triggered by one strict `vX.Y.Z` tag (`^v[0-9]+\.[0-9]+\.[0-9]+$`, no pre-release suffixes). The tag commit must be on `main`. The tag is the only version input: the workflow packages the chart with `--version` and `--app-version` taken from the tag, then verifies the built package carries both fields and the matching default image tag. `Chart.yaml` in the repository holds a `0.0.0-dev` development baseline and never needs editing for a release.
 
 Pushing the tag publishes, in order:
 
@@ -169,12 +169,13 @@ Pushing the tag publishes, in order:
 
 Merging to `main` publishes nothing. A manual `workflow_dispatch` run of the release workflow republishes only the Artifact Hub metadata to `gh-pages`; it never builds an image or a chart package.
 
-`make release-tag VERSION=X.Y.Z` only creates the tag. It refuses to run unless the working tree is clean, `HEAD` matches `origin/main`, `VERSION` is a strict `MAJOR.MINOR.PATCH` value, and `Chart.yaml` `version` and `appVersion` already match. Push the tag to publish.
+`make release-tag VERSION=X.Y.Z` only creates the tag. It refuses to run unless the working tree is clean, `HEAD` matches `origin/main`, and `VERSION` is a strict `MAJOR.MINOR.PATCH` value. Push the tag to publish.
 
 For the chart itself:
 
-- `version` and `appVersion` move together, and both equal the release tag without the `v` prefix.
-- A chart-only change still needs a new patch tag, with both `Chart.yaml` fields bumped.
+- The release tag sets `version` and `appVersion` in the package; the two always match.
+- The checked-in `Chart.yaml` keeps the `0.0.0-dev` baseline, so an install from a checkout must pass `--set image.tag=X.Y.Z` to run a published image.
+- A chart-only change still needs a new patch tag.
 
 ## Testing
 

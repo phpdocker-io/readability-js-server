@@ -28,7 +28,7 @@ jobs:
         with:
           fetch-depth: 0
 
-      - name: Validate tag and chart versions
+      - name: Validate release tag
         id: meta
         run: |
           set -euo pipefail
@@ -47,13 +47,6 @@ jobs:
             exit 1
           fi
 
-          chart_file="charts/readability-js-server/Chart.yaml"
-          chart_version="$(awk '$1 == "version:" { print $2; exit }' "${chart_file}")"
-          chart_app_version="$(awk '$1 == "appVersion:" { print $2; exit }' "${chart_file}" | tr -d '"')"
-          if [ "${chart_version}" != "${version}" ] || [ "${chart_app_version}" != "${version}" ]; then
-            echo "Chart.yaml version (${chart_version}) and appVersion (${chart_app_version}) must both equal ${version}" >&2
-            exit 1
-          fi
           {
             echo "version=${version}"
             echo "major=${major}"
@@ -169,8 +162,10 @@ jobs:
             package_dir="${RUNNER_TEMP}/chart-package"
             rm -rf "${package_dir}"
             mkdir -p "${package_dir}"
-            helm package charts/readability-js-server -d "${package_dir}"
-            test -f "${package_dir}/readability-js-server-${VERSION}.tgz"
+            helm package charts/readability-js-server -d "${package_dir}" \
+              --version "${VERSION}" --app-version "${VERSION}"
+            ./.github/scripts/verify-chart-package.sh \
+              "${package_dir}/readability-js-server-${VERSION}.tgz" "${VERSION}"
             helm repo index "${package_dir}" --merge "${index_file}"
             install -m 0644 "${package_dir}/readability-js-server-${VERSION}.tgz" "${GH_PAGES}/readability-js-server-${VERSION}.tgz"
             install -m 0644 "${package_dir}/index.yaml" "${index_file}"

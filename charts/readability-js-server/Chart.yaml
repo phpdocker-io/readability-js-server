@@ -2,8 +2,9 @@ apiVersion: v2
 name: readability-js-server
 description: A production-usable Helm chart for Readability JS Server
 type: application
-version: 2.0.4
-appVersion: "2.0.4"
+# Development baseline only; release packaging sets both fields from the tag.
+version: 0.0.0-dev
+appVersion: "0.0.0-dev"
 home: https://github.com/phpdocker-io/readability-js-server
 annotations:
   artifacthub.io/license: Apache-2.0
@@ -17,9 +18,6 @@ annotations:
   artifacthub.io/maintainers: |
     - name: Luis Pabon
       email: luis.pabon@auronconsulting.co.uk
-  artifacthub.io/changes: |
-    - kind: changed
-      description: Update npm dependencies to latest compatible releases.
 sources:
   - https://github.com/phpdocker-io/readability-js-server
 keywords:
