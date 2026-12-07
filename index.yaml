@@ -2,6 +2,40 @@ apiVersion: v1
 entries:
   readability-js-server:
   - annotations:
+      artifacthub.io/license: Apache-2.0
+      artifacthub.io/links: |
+        - name: source
+          url: https://github.com/phpdocker-io/readability-js-server
+        - name: support
+          url: https://github.com/phpdocker-io/readability-js-server/issues
+        - name: chart repository
+          url: https://phpdocker-io.github.io/readability-js-server
+      artifacthub.io/maintainers: |
+        - name: Luis Pabon
+          email: luis.pabon@auronconsulting.co.uk
+    apiVersion: v2
+    appVersion: 2.0.5
+    created: "2026-12-07T12:14:17.726394701Z"
+    description: A production-usable Helm chart for Readability JS Server
+    digest: 3dcefb6a97f77314962318b9264d5f30fe5ab65a86a92f09c31710470fd8dd08
+    home: https://github.com/phpdocker-io/readability-js-server
+    keywords:
+    - readability
+    - article-extraction
+    - express
+    - nodejs
+    maintainers:
+    - email: luis.pabon@auronconsulting.co.uk
+      name: Luis Pabon
+      url: https://github.com/luispabon
+    name: readability-js-server
+    sources:
+    - https://github.com/phpdocker-io/readability-js-server
+    type: application
+    urls:
+    - readability-js-server-2.0.5.tgz
+    version: 2.0.5
+  - annotations:
       artifacthub.io/changes: |
         - kind: changed
           description: Update npm dependencies to latest compatible releases.
@@ -116,4 +150,4 @@ entries:
     urls:
     - readability-js-server-0.1.0.tgz
     version: 0.1.0
-generated: "2026-11-24T13:45:45.053572772Z"
+generated: "2026-12-07T12:14:17.725606536Z"
